@@ -5,7 +5,11 @@
 const { Logger } = require("./lib/logger.js");
 const { ConsoleLogTransport } = require("./lib/console-log-transport");
 const { CSVLogTransport } = require("./lib/csv-log-transport");
+const { MongoDBLogTransport } = require("./lib/mongodb-log-transport");
 
-const log = new Logger([new CSVLogTransport("output.log")]);
-log.info("label1", "msg1,msg2");
-module.exports = { Logger, ConsoleLogTransport, CSVLogTransport };
+module.exports = {
+  Logger,
+  ConsoleLogTransport,
+  CSVLogTransport,
+  MongoDBLogTransport,
+};
