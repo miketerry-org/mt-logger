@@ -2,40 +2,7 @@
 
 "use strict";
 
-class Logger {
-  _transports = [];
+const { Logger } = require("./lib/logger.js");
+const { ConsoleLogTransport } = require("./lib/console-log-transport");
 
-  constructor(transports = []) {
-    if (transports.length > 0) {
-      this._transports = [...transports];
-    } else {
-      this._transports.push(console);
-    }
-  }
-
-  debug(...args) {
-    this._transports.forEach((transport) => {
-      transport.debug(...args);
-    });
-  }
-
-  error(...args) {
-    this._transports.forEach((transport) => {
-      transport.error(...args);
-    });
-  }
-
-  info(...args) {
-    this._transports.forEach((transport) => {
-      transport.info(...args);
-    });
-  }
-
-  warn(...args) {
-    this._transports.forEach((transport) => {
-      transport.warn(...args);
-    });
-  }
-}
-
-module.exports = { Logger };
+module.exports = { Logger, ConsoleLogTransport };
